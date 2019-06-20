@@ -1,0 +1,21 @@
+-개별 table drop
+장고는 DB 수정후 migration 수행을 해야된다.
+DB 수정에 대한 이력을 남기는 것인데 이것 때문에 엄청 고생했다.
+
+SQLite3를 사용하는데 table drop을 위해 direct로 접근해야했다.
+https://www.sqlite.org/download.html -> Precompiled Binaries for Windows ->sqlite-tools-win32-x86-3280000.zip
+(1.70 MiB)	다운받는다.
+
+프로젝트 디렉토리에서 py manage.py dbshell 실행하면 sqlite 접속가능
+
+sqlite>drop table <지울 테이블 명>;
+sqlite>delete from django_migrations where app = 'app이름'; 
+-> migration 내역이 기록된 테이블에서 app에 대한 수행내역을 지운다.
+
+프로젝트로 돌아가서 __init__.py를 제외한 migration 파일을 모두지운다.
+
+삭제한 테이블을 models.py에서 지운 다음
+>py manage.py makemigrations
+>py manage.py migrate --fake -> 실제로 수행하지 않고 django_migrations 테이블에 이력만 남긴다.
+
+이 다음 models.py에 다시 삭제한 테이블을 추가하여 migration을 수행하면 정상작동.
